@@ -5,7 +5,7 @@ import { getSettings } from '../lib/settings.js';
 const router = Router();
 
 const PRODUCT_FIELDS = `p.id, p.name, p.price, p.old_price, p.image_url, p.badge, p.rating,
-  p.sold_count, p.stock, p.colors, p.sizes, c.slug AS category_slug, c.name AS category_name`;
+  p.sold_count, p.stock, p.colors, p.color_images, p.sizes, c.slug AS category_slug, c.name AS category_name`;
 
 router.get('/settings', async (_req, res) => {
   res.json(await getSettings());

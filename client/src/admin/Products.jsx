@@ -9,8 +9,23 @@ const BADGES = { '': 'بدون', new: 'جديد', sale: 'تخفيض', hot: 'ال
 
 const EMPTY = {
   name: '', category_id: '', price: '', old_price: '', stock: 10, badge: '', description: '',
-  sizes: ['S', 'M', 'L', 'XL'], colors: [], is_featured: false, is_active: true, gallery: [],
+  sizes: ['S', 'M', 'L', 'XL'], colors: [], color_images: {}, is_featured: false, is_active: true, gallery: [],
 };
+
+function ColorImages({ colors, value, onChange }) {
+  const setUrl = (color, url) => onChange({ ...value, [color]: url });
+  return (
+    <div className="a-color-imgs">
+      {colors.length === 0 && <p className="a-muted">أضيفي الألوان أولاً، ثم ارفعي صورة لكل لون.</p>}
+      {colors.map((c) => (
+        <div key={c} className={`a-color-img ${value[c] ? 'has' : ''}`}>
+          <span className="a-color-img-name">{c}</span>
+          <ImagePicker value={value[c] ? [value[c]] : []} onChange={(arr) => setUrl(c, arr[0] || '')} />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function ProductForm({ id, categories, onClose, onSaved }) {
   const notify = useNotify();
@@ -21,7 +36,7 @@ export function ProductForm({ id, categories, onClose, onSaved }) {
   useEffect(() => {
     if (!id) return;
     api(`/admin/products/${id}`)
-      .then((p) => setForm({ ...p, old_price: p.old_price ?? '', badge: p.badge || '', gallery: [p.image_url, ...(p.images || [])] }))
+      .then((p) => setForm({ ...p, old_price: p.old_price ?? '', badge: p.badge || '', color_images: p.color_images || {}, gallery: [p.image_url, ...(p.images || [])] }))
       .catch((e) => setError(e.message));
   }, [id]);
 
@@ -36,9 +51,14 @@ export function ProductForm({ id, categories, onClose, onSaved }) {
     if (!form.gallery.length) return setError('أضيفي صورة واحدة على الأقل');
     setSaving(true);
     const { gallery, ...rest } = form;
+    // Keep only colour images whose colour is still selected.
+    const colorImages = Object.fromEntries(
+      Object.entries(rest.color_images || {}).filter(([c, u]) => rest.colors.includes(c) && u)
+    );
     const body = {
       name: rest.name, category_id: rest.category_id, price: rest.price, old_price: rest.old_price,
       stock: rest.stock, badge: rest.badge, description: rest.description, sizes: rest.sizes, colors: rest.colors,
+      color_images: colorImages,
       is_featured: rest.is_featured, is_active: rest.is_active, image_url: gallery[0], images: gallery.slice(1),
     };
     try {
@@ -89,6 +109,10 @@ export function ProductForm({ id, categories, onClose, onSaved }) {
         <section className="a-fields">
           <label className="span-2">المقاسات المتوفرة<Tags value={form.sizes} onChange={set('sizes')} placeholder="اكتبي مقاساً واضغطي Enter" suggestions={SIZES} /></label>
           <label className="span-2">الألوان<Tags value={form.colors} onChange={set('colors')} placeholder="اكتبي لوناً واضغطي Enter" suggestions={COLORS} /></label>
+          <div className="span-2">
+            <span className="a-label">صورة لكل لون <small className="a-muted">— تظهر عند اختيار العميلة للون في صفحة المنتج</small></span>
+            <ColorImages colors={form.colors} value={form.color_images || {}} onChange={set('color_images')} />
+          </div>
           <label className="span-2">الوصف<textarea className="a-input" rows="4" value={form.description || ''} onChange={set('description')} placeholder="الخامة، القصة، المناسبة، تعليمات العناية..." /></label>
         </section>
 

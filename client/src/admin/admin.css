@@ -364,3 +364,9 @@ textarea.a-input { resize: vertical; }
 .a-shop-head > div { position: relative; }
 .a-shop-head h3 { color: var(--plum); font-size: 19px; }
 @media (min-width: 1024px) { .a-merchants { grid-template-columns: 1fr 1fr; } }
+
+/* Per-colour images editor (product form) */
+.a-color-imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 6px; }
+.a-color-img { border: 1px solid var(--a-line); border-radius: 12px; padding: 8px; background: #fff; }
+.a-color-img.has { border-color: var(--rose-strong); box-shadow: 0 0 0 2px rgba(178, 104, 63, .12); }
+.a-color-img-name { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: var(--ink); }

@@ -168,7 +168,7 @@ router.get('/products/:id', async (req, res) => {
 });
 
 const PRODUCT_FIELDS = ['category_id', 'name', 'description', 'price', 'old_price', 'image_url', 'images', 'sizes',
-  'colors', 'stock', 'badge', 'is_featured', 'is_active'];
+  'colors', 'color_images', 'stock', 'badge', 'is_featured', 'is_active', 'updated_at'];
 
 function cleanProduct(body, partial) {
   const out = {};
@@ -179,6 +179,13 @@ function cleanProduct(body, partial) {
   if ('badge' in out && !['new', 'sale', 'hot'].includes(out.badge)) out.badge = null;
   for (const k of ['images', 'sizes', 'colors']) {
     if (k in out) out[k] = (Array.isArray(out[k]) ? out[k] : []).map((s) => String(s).trim()).filter(Boolean);
+  }
+  // color_images: { "<colour name>": "<image url>" } — drop entries without a colour or image
+  if ('color_images' in out) {
+    const src = out.color_images && typeof out.color_images === 'object' && !Array.isArray(out.color_images) ? out.color_images : {};
+    out.color_images = Object.fromEntries(
+      Object.entries(src).map(([c, u]) => [String(c).trim(), String(u || '').trim()]).filter(([c, u]) => c && u)
+    );
   }
   if (!partial || 'name' in out) if (!out.name?.trim()) return 'اسم المنتج مطلوب';
   if (!partial || 'price' in out) if (!(out.price >= 0)) return 'السعر غير صالح';

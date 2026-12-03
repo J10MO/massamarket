@@ -2,3 +2,7 @@ node_modules/
 client/dist/
 .env
 uploads/
+
+# local server logs
+srv.log
+*.log

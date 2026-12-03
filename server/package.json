@@ -8,7 +8,9 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "db:setup": "node src/setup.js",
-    "import": "node src/import.js"
+    "import": "node src/import.js",
+    "db:migrate": "node src/migrate.js",
+    "db:seed": "node src/seed-real.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

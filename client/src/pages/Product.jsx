@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
+
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, price } from '../api.js';
 import { useStore } from '../store.jsx';
 import ProductCard, { Img } from '../components/ProductCard.jsx';
 import { BackIcon, HeartIcon, ReturnIcon, StarIcon, TruckIcon } from '../components/Icons.jsx';
+
+// Approximate swatch colour for each colour name used in the catalog.
+const COLOR_HEX = {
+  'أسود': '#1c1c1c', 'أبيض': '#f4f1ec', 'أحمر': '#b3261e', 'وردي': '#e59bb0', 'وردي فاتح': '#f3c6d3',
+  'بيج': '#e2d2b8', 'كحلي': '#1f2a4d', 'زيتي': '#5a6b3b', 'عنابي': '#6d1f2c', 'ذهبي': '#c9a35c',
+  'فضي': '#c9ccd1', 'سماوي': '#8fb8d8', 'بني': '#6b4a34', 'أخضر': '#2f6b45', 'أزرق': '#2a4d9b',
+  'بنفسجي': '#6a3d8f', 'موف': '#9b7bb0', 'خمري': '#7a2438', 'رصاصي': '#7d7f86', 'أوف وايت': '#efe7da',
+  'تركواز': '#2fa8a0', 'كورال': '#e8785f', 'نبيتي': '#7a2438', 'رمادي': '#7d7f86', 'برتقالي': '#d97a33',
+};
+const colorHex = (name) => COLOR_HEX[name] || '#c9a35c';
 
 export function Gallery({ images, alt }) {
   const list = [...new Set(images.filter(Boolean))];
@@ -42,13 +53,21 @@ export default function Product() {
   const [error, setError] = useState('');
   const [size, setSize] = useState('');
   const [qty, setQty] = useState(1);
+  const [color, setColor] = useState('');
   const [sizeError, setSizeError] = useState(false);
 
   useEffect(() => {
     setP(null);
     setSize('');
     setQty(1);
-    api(`/products/${id}`).then(setP).catch((e) => setError(e.message));
+    setColor('');
+    api(`/products/${id}`).then((data) => {
+      setP(data);
+      // Start on the first colour that has its own photo, else the first colour.
+      const ci = data.color_images || {};
+      const first = (data.colors || []).find((c) => ci[c]) || data.colors?.[0] || '';
+      setColor(first);
+    }).catch((e) => setError(e.message));
   }, [id]);
 
   if (error) return <div className="container empty"><h2>{error}</h2><Link to="/shop" className="btn btn-primary">العودة للمتجر</Link></div>;
@@ -57,6 +76,10 @@ export default function Product() {
   const wished = isWished(p.id);
   const discount = p.old_price ? Math.round((1 - p.price / p.old_price) * 100) : 0;
   const soldOut = p.stock <= 0;
+  const ci = p.color_images || {};
+  // The photo for the selected colour sits in front of the shared gallery.
+  const heroImage = (color && ci[color]) || p.image_url;
+  const galleryImages = [heroImage, ...(p.images || []).filter((src) => src !== heroImage)];
 
   const add = (buyNow) => {
     if (!size) {
@@ -64,7 +87,7 @@ export default function Product() {
       notify('اختاري المقاس أولاً');
       return;
     }
-    addToCart(p, size, qty);
+    addToCart({ ...p, color, image_url: heroImage }, size, qty);
     if (buyNow) navigate('/cart');
   };
 
@@ -76,7 +99,7 @@ export default function Product() {
           <button className={`float-btn wish ${wished ? 'on' : ''}`} onClick={() => toggleWish(p)} aria-label="المفضلة">
             <HeartIcon filled={wished} />
           </button>
-          <Gallery images={[p.image_url, ...(p.images || [])]} alt={p.name} />
+          <Gallery key={heroImage} images={galleryImages} alt={`${p.name}${color ? ` — ${color}` : ''}`} />
           {discount > 0 && <span className="badge badge-sale">-{discount}%</span>}
         </div>
 
@@ -93,8 +116,28 @@ export default function Product() {
             {discount > 0 && <span className="save">وفّري {discount}%</span>}
           </div>
 
-          <h4>الألوان المتوفرة</h4>
-          <p className="muted">{p.colors.join(' · ')}</p>
+          {p.colors?.length > 0 && (
+            <>
+              <h4>الألوان المتوفرة{color && <span className="muted"> — {color}</span>}</h4>
+              <div className="color-swatches">
+                {p.colors.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    className={`color-swatch ${color === c ? 'on' : ''}`}
+                    onClick={() => setColor(c)}
+                    aria-pressed={color === c}
+                    title={c}
+                  >
+                    {ci[c]
+                      ? <img src={ci[c]} alt={c} loading="lazy" referrerPolicy="no-referrer" />
+                      : <span className="color-dot" style={{ background: colorHex(c) }} />}
+                    <span className="color-name">{c}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
 
           <h4 className={sizeError && !size ? 'error-text' : ''}>
             المقاس {sizeError && !size && '— يرجى الاختيار'}

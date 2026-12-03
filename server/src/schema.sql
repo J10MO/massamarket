@@ -215,3 +215,7 @@ CREATE INDEX IF NOT EXISTS listings_merchant_idx ON listings(merchant_id);
 ALTER TABLE listings DROP CONSTRAINT IF EXISTS listings_condition_check;
 ALTER TABLE listings ADD CONSTRAINT listings_condition_check CHECK (condition IN ('new', 'new_tag', 'like_new', 'very_good', 'good'));
 ALTER TABLE market_orders ADD COLUMN IF NOT EXISTS size TEXT;
+
+-- v6: per-colour images. Maps a colour name to its own photo so the product page can switch photos.
+ALTER TABLE products ADD COLUMN IF NOT EXISTS color_images JSONB NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE listings ADD COLUMN IF NOT EXISTS color_images JSONB NOT NULL DEFAULT '{}'::jsonb;
