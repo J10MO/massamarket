@@ -1,4 +1,4 @@
-/* ===== Juman admin — mobile first ===== */
+/* ===== Aura admin — mobile first ===== */
 .a-app { --side-w: 260px; --a-bg: #fbf3f6; --a-card: #fff; --a-line: #f0dfe7; min-height: 100vh; background: var(--a-bg); color: var(--ink); }
 .a-app *:focus-visible { outline: 2px solid var(--rose-strong); outline-offset: 2px; }
 

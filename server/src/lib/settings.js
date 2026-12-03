@@ -2,13 +2,13 @@ import { query } from '../db.js';
 
 // Store-wide settings, editable from the admin dashboard. Defaults are for Iraq.
 export const DEFAULT_SETTINGS = {
-  store_name: 'Juman جُمان',
-  tagline: 'فساتين نسائية بأناقة اللؤلؤ',
+  store_name: 'Aura Fashion',
+  tagline: 'أناقة تُشعّ في كل مناسبة',
   currency: 'د.ع',
   shipping_fee: 5000,
   free_shipping_over: 150000,
   whatsapp: '9647700000000',
-  instagram: 'https://www.instagram.com/katkot__fashion/',
+  instagram: 'https://www.instagram.com/aura_f_ashion/',
   phone: '',
   hero_offer: 'عرض حصري: خصم 20% هذا الأسبوع',
   hero_title: 'تألّقي كاللؤلؤ',

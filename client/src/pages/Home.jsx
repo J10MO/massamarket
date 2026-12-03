@@ -4,7 +4,7 @@ import { api, price } from '../api.js';
 import { useStore } from '../store.jsx';
 import { CatalogCard, Img, ProductGrid } from '../components/ProductCard.jsx';
 import { InstagramIcon, ReturnIcon, StarIcon, TruckIcon } from '../components/Icons.jsx';
-import { igHandle } from '../components/Layout.jsx';
+import { IG_URL, igHandle } from '../components/Layout.jsx';
 import { ListingCard } from '../market/shared.jsx';
 import { ShopCard } from '../market/Shops.jsx';
 
@@ -182,7 +182,7 @@ export default function Home() {
         <section className="container section">
           <div className="used-band">
             <div>
-              <span className="m-tag">♻ جديد في جُمان</span>
+              <span className="m-tag">♻ جديد في Aura</span>
               <h2>سوق المستعمل</h2>
               <p>فساتين لُبست مرة بأسعار تنافسية — أو بيعي فستانچ واستفيدي من سعره.</p>
             </div>
@@ -214,7 +214,7 @@ export default function Home() {
 
       {lookbook.length >= 6 && (
         <section className="container section">
-          <SectionTitle sub="إطلالات السهرة الأعلى تقييماً">لوك بوك جُمان</SectionTitle>
+          <SectionTitle sub="إطلالات السهرة الأعلى تقييماً">لوك بوك Aura</SectionTitle>
           <div className="lookbook">
             {lookbook.slice(0, 6).map((p, i) => (
               <Link key={p.id} to={`/product/${p.id}`} className={`look look-${i}`}>
@@ -228,7 +228,8 @@ export default function Home() {
 
       <section className="container section promise">
         <img src="/logo-badge.png" alt="" className="promise-mark" />
-        <h2>وعد جُمان</h2>
+
+        <h2>وعد Aura</h2>
         <p>نختار كل قطعة بعناية لتصلك بجودة تليق بكِ. إن لم تكوني راضية تماماً، نستبدلها لكِ مجاناً.</p>
         <div className="promise-stats">
           <div><b>+12 ألف</b><small>عميلة سعيدة</small></div>
@@ -258,7 +259,7 @@ export default function Home() {
       </section>
 
       <section className="container section">
-        <a className="insta-band" href={settings.instagram || 'https://www.instagram.com/katkot__fashion/'} target="_blank" rel="noreferrer">
+        <a className="insta-band" href={settings.instagram || IG_URL} target="_blank" rel="noreferrer">
           <span className="insta-icon"><InstagramIcon width="28" height="28" /></span>
           <span className="insta-text">
             <b>تابعينا على إنستغرام</b>

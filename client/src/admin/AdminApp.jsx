@@ -50,7 +50,7 @@ function AdminLogin() {
     <div className="a-login">
       <form className="a-login-card" onSubmit={submit}>
         <img src="/logo-badge.png" alt="" width="84" height="84" />
-        <h1>لوحة تحكم جُمان</h1>
+        <h1>لوحة تحكم Aura</h1>
         <p>سجّلي الدخول بحساب المدير</p>
         {user && user.role !== 'admin' && (
           <p className="a-error">
@@ -78,7 +78,7 @@ export default function AdminApp() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.title = 'لوحة التحكم — Juman';
+    document.title = 'لوحة التحكم — Aura Fashion';
   }, []);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -101,7 +101,7 @@ export default function AdminApp() {
       <aside className={`a-side ${open ? 'open' : ''}`}>
         <div className="a-brand">
           <img src="/logo-badge.png" alt="" width="42" height="42" />
-          <div><b>جُمان</b><small>لوحة التحكم</small></div>
+          <div><b>Aura</b><small>لوحة التحكم</small></div>
         </div>
         <nav>
           {NAV.map((n) => (
@@ -129,7 +129,7 @@ export default function AdminApp() {
         <header className="a-top">
           <button className="a-icon" onClick={() => setOpen(true)} aria-label="القائمة">☰</button>
           <img src="/logo-badge.png" alt="" width="32" height="32" />
-          <b>لوحة تحكم جُمان</b>
+          <b>لوحة تحكم Aura</b>
           {pending > 0 && <NavLink to="/admin/orders" className="a-count">{pending} طلب جديد</NavLink>}
         </header>
         <main className="a-content">

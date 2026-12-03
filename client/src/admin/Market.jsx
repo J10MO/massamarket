@@ -321,7 +321,7 @@ function Commissions() {
                     <b>{price(d.due)}</b>
                     {d.phone && (
                       <a className="a-btn wa sm" target="_blank" rel="noreferrer"
-                        href={`${waLink(toIntl(d.phone))}?text=${encodeURIComponent(`مرحباً ${d.name} 🌸 عليچ عمولة مبيعات بقيمة ${price(d.due)} في سوق جُمان. تقدرين تسددينها من مركز البائعة عبر الدفع الإلكتروني. شكراً لچ!`)}`}>
+                        href={`${waLink(toIntl(d.phone))}?text=${encodeURIComponent(`مرحباً ${d.name} 🌸 عليچ عمولة مبيعات بقيمة ${price(d.due)} في سوق Aura. تقدرين تسددينها من مركز البائعة عبر الدفع الإلكتروني. شكراً لچ!`)}`}>
                         تذكير
                       </a>
                     )}

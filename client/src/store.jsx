@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api, getToken, setCurrency, setToken } from './api.js';
+import { inkSwitchTheme } from './ink-theme.js';
 
 const StoreContext = createContext(null);
 export const useStore = () => useContext(StoreContext);
@@ -37,7 +38,7 @@ export function StoreProvider({ children }) {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', applied === 'dark' ? '#1a0e18' : '#4A1D3F');
     if (inAdmin) return; // don't overwrite the visitor's saved choice
     try {
-      localStorage.setItem('juman_theme', theme);
+      localStorage.setItem('aura_theme', theme);
     } catch {}
   }, [theme]);
 
@@ -75,7 +76,13 @@ export function StoreProvider({ children }) {
       user,
       authReady,
       theme,
-      toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
+      // The ink blot pours out of the button, so the header passes its position
+      toggleTheme: (origin) =>
+        inkSwitchTheme({
+          next: theme === 'dark' ? 'light' : 'dark',
+          origin,
+          apply: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
+        }),
       settings: settings || {},
       settingsLoaded: !!settings,
       reloadSettings: loadSettings,

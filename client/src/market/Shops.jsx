@@ -15,7 +15,7 @@ export const SHOP_STATUS = {
 };
 
 export function VerifiedBadge() {
-  return <span className="shop-verified" title="محل موثّق من جُمان">✓ محل موثّق</span>;
+  return <span className="shop-verified" title="محل موثّق من Aura">✓ محل موثّق</span>;
 }
 
 function ImageField({ label, value, onChange, wide }) {
@@ -90,7 +90,7 @@ export function MerchantApply() {
     <form className="container page-narrow form sell" onSubmit={submit}>
       <div className="sell-head">
         <h1 className="h1">{shop?.status === 'approved' ? 'بيانات محلي' : 'انضمي كمحل أو تاجرة'}</h1>
-        <p className="muted">اعرضي فساتين محلچ في جُمان باسم محلچ، مع صفحة خاصة فيها كل معلومات التواصل.</p>
+        <p className="muted">اعرضي فساتين محلچ في Aura باسم محلچ، مع صفحة خاصة فيها كل معلومات التواصل.</p>
       </div>
 
       {st && (
@@ -188,7 +188,7 @@ export function ShopsDirectory() {
     <div className="container section">
       <div className="shops-hero">
         <div>
-          <h1>محلات وبوتيكات جُمان</h1>
+          <h1>محلات وبوتيكات Aura</h1>
           <p>محلات موثّقة تعرض أحدث الفساتين — تسوقي من المحل مباشرة.</p>
         </div>
         <Link to={user ? '/shops/join' : '/account?mode=register&next=/shops/join'} className="btn btn-rose">🏬 سجّلي محلچ</Link>
