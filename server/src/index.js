@@ -16,9 +16,40 @@ import { UPLOAD_DIR } from './lib/upload.js';
 import { query } from './db.js';
 import { ensureDefaultSettings } from './lib/settings.js';
 
-// Apply schema changes (idempotent) and default settings on every start
-await query(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
-await ensureDefaultSettings();
+// Where the database actually points, without leaking the password
+function dbTarget() {
+  try {
+    const u = new URL(process.env.DATABASE_URL || '');
+    return `${u.hostname}:${u.port || 5432}/${u.pathname.replace(/^\//, '')}`;
+  } catch {
+    return `invalid or missing DATABASE_URL (${String(process.env.DATABASE_URL || '').slice(0, 40)})`;
+  }
+}
+
+const withTimeout = (promise, ms, label) =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)),
+  ]);
+
+console.log(`[boot] port=${process.env.PORT || 5000} · db=${dbTarget()}`);
+
+// Apply schema changes (idempotent) and default settings on every start.
+// Bounded so a bad DATABASE_URL fails loudly instead of hanging the healthcheck.
+try {
+  await withTimeout(
+    (async () => {
+      await query(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+      await ensureDefaultSettings();
+    })(),
+    20000,
+    'database init'
+  );
+  console.log('[boot] database ready');
+} catch (err) {
+  console.error(`[boot] database init failed: ${err.message}`);
+  process.exit(1);
+}
 
 const app = express();
 app.use(cors());
