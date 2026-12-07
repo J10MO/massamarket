@@ -18,11 +18,13 @@ import { ensureDefaultSettings } from './lib/settings.js';
 
 // Where the database actually points, without leaking the password
 function dbTarget() {
+  const raw = process.env.DATABASE_URL || '';
+  if (raw.includes('{{')) return `unresolved variable reference in DATABASE_URL (${raw.slice(0, 60)})`;
   try {
-    const u = new URL(process.env.DATABASE_URL || '');
+    const u = new URL(raw);
     return `${u.hostname}:${u.port || 5432}/${u.pathname.replace(/^\//, '')}`;
   } catch {
-    return `invalid or missing DATABASE_URL (${String(process.env.DATABASE_URL || '').slice(0, 40)})`;
+    return `invalid or missing DATABASE_URL (${raw.slice(0, 40) || 'empty'})`;
   }
 }
 
