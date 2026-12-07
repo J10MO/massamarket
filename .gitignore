@@ -6,3 +6,7 @@ uploads/
 # local server logs
 srv.log
 *.log
+
+# database dumps (contain password hashes — never commit)
+dump.sql
+*.dump
