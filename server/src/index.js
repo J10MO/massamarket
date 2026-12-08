@@ -15,6 +15,7 @@ import adminMerchantRoutes from './routes/adminMerchants.js';
 import { UPLOAD_DIR } from './lib/upload.js';
 import { query } from './db.js';
 import { ensureDefaultSettings } from './lib/settings.js';
+import { ensureAdmin } from './create-admin.js';
 
 // Where the database actually points, without leaking the password
 function dbTarget() {
@@ -43,6 +44,13 @@ try {
     (async () => {
       await query(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
       await ensureDefaultSettings();
+      // Creates the admin on first boot when ADMIN_EMAIL/ADMIN_PASSWORD are set
+      const admin = await ensureAdmin({
+        email: process.env.ADMIN_EMAIL,
+        password: process.env.ADMIN_PASSWORD,
+      });
+      if (admin.ok) console.log(`[boot] admin ${admin.created ? 'created' : 'ok'}: ${admin.email}`);
+      else if (process.env.ADMIN_EMAIL || process.env.ADMIN_PASSWORD) console.warn(`[boot] admin skipped: ${admin.reason}`);
     })(),
     20000,
     'database init'

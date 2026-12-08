@@ -10,7 +10,8 @@
     "db:setup": "node src/setup.js",
     "import": "node src/import.js",
     "db:migrate": "node src/migrate.js",
-    "db:seed": "node src/seed-real.js"
+    "db:seed": "node src/seed-real.js",
+    "admin": "node src/create-admin.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
